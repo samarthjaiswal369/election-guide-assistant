@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Guide Assistant | Your Smart Voting Companion</title>
+  <meta name="description" content="Navigate the election process with confidence. Your AI-powered step-by-step guide to voting — from registration to results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════ SPLASH SCREEN ══════════════ -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">
+        <div class="logo-ring"></div>
+        <span class="logo-emoji">🗳️</span>
+      </div>
+      <h1 class="splash-title">Election Guide</h1>
+      <p class="splash-sub">Your Smart Voting Companion</p>
+      <div class="splash-loader">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MAIN APP ══════════════ -->
+  <div id="app" class="hidden">
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="nav-logo">
+          <span>🗳️</span>
+          <span class="nav-title">ElectionGuide</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="xp-badge" id="xp-badge">
+          <span class="xp-star">⭐</span>
+          <span id="xp-count">0 XP</span>
+        </div>
+        <button class="nav-btn" id="myth-buster-btn" title="Myth Buster">💡</button>
+        <button class="nav-btn" id="timeline-btn" title="Timeline">📅</button>
+        <button class="nav-btn" id="reset-btn" title="Start Over">🔄</button>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="app-layout">
+
+      <!-- ── LEFT SIDEBAR: Progress Panel ── -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+
+          <div class="user-card" id="user-card">
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+              <div class="user-name" id="user-display-name">New Voter</div>
+              <div class="user-meta" id="user-meta">Getting started...</div>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-label">
+              <span>Journey Progress</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Stage Map -->
+          <div class="stage-map">
+            <div class="stage-map-title">🗺️ The 5-Stage Journey</div>
+            <div class="stages-list" id="stages-list">
+              <div class="stage-item locked" data-stage="1">
+                <div class="stage-icon">📋</div>
+                <div class="stage-info">
+                  <div class="stage-name">Registration</div>
+                  <div class="stage-status">Locked</div>
+                </div>
+                <div class="stage-badge">1</div>
+              </div>
+              <div class="stage-item locked" data-stage="2">
+                <div class="stage-icon">🏛️</div>
+                <div class="stage-info">
+                  <div class="stage-name">Candidates</div>
+                  <div class="stage-status">Locked</div>
+                </div>
+                <div class="stage-badge">2</div>
+              </div>
+              <div class="stage-item locked" data-stage="3">
+                <div class="stage-icon">🗳️</div>
+                <div class="stage-info">
+                  <div class="stage-name">Voting Methods</div>
+                  <div class="stage-status">Locked</div>
+                </div>
+                <div class="stage-badge">3</div>
+              </div>
+              <div class="stage-item locked" data-stage="4">
+                <div class="stage-icon">🔢</div>
+                <div class="stage-info">
+                  <div class="stage-name">Vote Counting</div>
+                  <div class="stage-status">Locked</div>
+                </div>
+                <div class="stage-badge">4</div>
+              </div>
+              <div class="stage-item locked" data-stage="5">
+                <div class="stage-icon">📊</div>
+                <div class="stage-info">
+                  <div class="stage-name">Results</div>
+                  <div class="stage-status">Locked</div>
+                </div>
+                <div class="stage-badge">5</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checklist Panel -->
+          <div class="checklist-panel" id="checklist-panel" style="display:none;">
+            <div class="checklist-title">🗂️ My Voting Checklist</div>
+            <div class="checklist-progress-bar">
+              <div class="checklist-fill" id="checklist-fill"></div>
+            </div>
+            <div class="checklist-fraction" id="checklist-fraction">0 / 5 done</div>
+            <ul class="checklist-items" id="checklist-items">
+              <li class="check-item" data-step="0">
+                <input type="checkbox" id="chk0" />
+                <label for="chk0">Registration Status</label>
+              </li>
+              <li class="check-item" data-step="1">
+                <input type="checkbox" id="chk1" />
+                <label for="chk1">Register to vote</label>
+              </li>
+              <li class="check-item" data-step="2">
+                <input type="checkbox" id="chk2" />
+                <label for="chk2">Verify eligibility</label>
+              </li>
+              <li class="check-item" data-step="3">
+                <input type="checkbox" id="chk3" />
+                <label for="chk3">Polling location</label>
+              </li>
+              <li class="check-item" data-step="4">
+                <input type="checkbox" id="chk4" />
+                <label for="chk4">Prepare documents</label>
+              </li>
+              <li class="check-item" data-step="5">
+                <input type="checkbox" id="chk5" />
+                <label for="chk5">Vote!</label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Achievements -->
+          <div class="achievements-panel">
+            <div class="achieve-title">🏆 Achievements</div>
+            <div class="achieve-grid" id="achieve-grid">
+              <div class="achieve-item locked" id="ach-started" title="Started your journey">🚀</div>
+              <div class="achieve-item locked" id="ach-registered" title="Learned about registration">📋</div>
+              <div class="achieve-item locked" id="ach-voter" title="Activated voter mode">🗳️</div>
+              <div class="achieve-item locked" id="ach-timeline" title="Viewed the timeline">📅</div>
+              <div class="achieve-item locked" id="ach-myth" title="Busted a myth">💡</div>
+              <div class="achieve-item locked" id="ach-complete" title="Completed the journey">🏁</div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- ── CENTER: Chat Window ── -->
+      <main class="chat-area">
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chat-messages">
+          <!-- Messages injected by JS -->
+        </div>
+
+        <!-- Quick Action Chips -->
+        <div class="quick-chips" id="quick-chips">
+          <!-- Chips injected by JS -->
+        </div>
+
+        <!-- Input Row -->
+        <div class="chat-input-row">
+          <input
+            type="text"
+            id="chat-input"
+            class="chat-input"
+            placeholder="Ask me anything about elections..."
+            autocomplete="off"
+          />
+          <button class="send-btn" id="send-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+
+      </main>
+
+      <!-- ── RIGHT PANEL: Info Cards ── -->
+      <aside class="info-panel" id="info-panel">
+        <div class="info-inner">
+
+          <!-- Mode Indicator -->
+          <div class="mode-card" id="mode-card">
+            <div class="mode-icon">🧭</div>
+            <div class="mode-label">Current Mode</div>
+            <div class="mode-value" id="mode-value">Onboarding</div>
+          </div>
+
+          <!-- Tip of the Day -->
+          <div class="tip-card" id="tip-card">
+            <div class="tip-header">💡 Quick Tip</div>
+            <div class="tip-text" id="tip-text">Your vote is your voice. Every single one counts!</div>
+          </div>
+
+          <!-- Stats Card -->
+          <div class="stats-card">
+            <div class="stats-header">📊 Did You Know?</div>
+            <div class="stats-items" id="stats-items">
+              <div class="stat-row">
+                <span class="stat-emoji">🌍</span>
+                <span class="stat-text">Over 4 billion people voted in 2024 globally</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-emoji">⚖️</span>
+                <span class="stat-text">Some elections are decided by fewer than 100 votes</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-emoji">🧑‍🤝‍🧑</span>
+                <span class="stat-text">Youth turnout can swing entire elections</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confidence Meter -->
+          <div class="confidence-card">
+            <div class="conf-header">🎯 Your Confidence</div>
+            <div class="conf-meter">
+              <div class="conf-fill" id="conf-fill" style="width:10%"></div>
+            </div>
+            <div class="conf-label" id="conf-label">Just getting started!</div>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <!-- ══════════════ TIMELINE MODAL ══════════════ -->
+  <div class="modal-overlay" id="timeline-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📅 Election Timeline</h2>
+        <button class="modal-close" id="close-timeline">✕</button>
+      </div>
+      <div class="timeline-content" id="timeline-content">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MYTH BUSTER MODAL ══════════════ -->
+  <div class="modal-overlay" id="myth-modal">
+    <div class="modal-box myth-box">
+      <div class="modal-header">
+        <h2>💡 Myth Buster</h2>
+        <button class="modal-close" id="close-myth">✕</button>
+      </div>
+      <div class="myth-content" id="myth-content">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ ACHIEVEMENT TOAST ══════════════ -->
+  <div class="achievement-toast" id="achievement-toast">
+    <span class="toast-icon" id="toast-icon">🏆</span>
+    <div class="toast-text">
+      <div class="toast-title">Achievement Unlocked!</div>
+      <div class="toast-desc" id="toast-desc">You started the journey</div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="flows.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
